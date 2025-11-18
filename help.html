@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศูนย์ช่วยเหลือ | หลอนStory</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #1E1E1E; 
+            color: #E0E0E0;           
+            margin: 0;
+            padding: 0;
+        }
+
+
+        .main-header {
+            background-color: #2C2C2C; 
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .logo a {
+             color: #cf6679;
+             text-decoration: none;
+        }
+
+        .search-bar input {
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            color: #FFF;
+            min-width: 300px;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        .user-nav {
+            color: #FFF;
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.1rem;
+        }
+         .user-nav a {
+            color: #AAAAAA;
+            text-decoration: none;
+        }
+        .user-nav a:hover {
+            color: #FFFFFF;
+        }
+        .news-bar {
+            background-color: #444; 
+            color: #FFFFFF;
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #333;
+        }
+
+
+        .sub-nav {
+            background-color: #252525;
+            padding: 0.75rem 0;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .sub-nav a {
+            color: #AAAAAA; 
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: bold;
+            padding-bottom: 0.5rem;
+        }
+
+        .sub-nav a.active {
+            color: #FFFFFF; 
+            border-bottom: 3px solid #A068D9;
+        }
+        .help-container {
+            width: 80%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 2rem; 
+        }
+
+        .main-content {
+            flex: 3; 
+        }
+
+        .sidebar {
+            flex: 1; 
+        }
+
+        .main-title {
+            color: #FFFFFF;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-bar-main {
+            margin-bottom: 2.5rem;
+        }
+
+        .search-bar-main input {
+            width: 100%;
+            box-sizing: border-box; 
+            padding: 1.25rem;
+            font-size: 1.1rem;
+            background-color: #2C2C2C;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #FFFFFF;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+
+        .help-card {
+            background-color: #2C2C2C; 
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-card h2 {
+            color: #FFFFFF;
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.75rem;
+            margin-top: 0;
+        }
+        
+        .help-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .help-card ul li {
+            margin-bottom: 1rem;
+        }
+        .help-card ul li:last-child { 
+            margin-bottom: 0;
+        }
+
+        .help-card ul li a {
+            color: #A068D9; 
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .help-card ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .help-card p {
+            color: #AAAAAA;
+            line-height: 1.6;
+            margin-top: 0;
+        }
+        .help-card p:last-of-type {
+             margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .search-bar {
+                width: 100%;
+            }
+            .search-bar input {
+                min-width: unset;
+                width: 90%; 
+                box-sizing: border-box; 
+                margin: 0 auto;
+                display: block;
+            }
+            .user-nav {
+                font-size: 1.25rem;
+                gap: 2.5rem;
+                margin-top: 0.5rem;
+            }
+
+            .help-container {
+                flex-direction: column;
+                width: 95%;
+                margin: 1rem auto;
+                gap: 1rem;
+            }
+
+            .main-title {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .search-bar-main {
+                margin-bottom: 1.5rem;
+            }
+            .search-bar-main input {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+            
+            .help-card {
+                padding: 1rem 1.25rem;
+                margin-bottom: 1rem;
+            }
+            
+            .help-card h2 {
+                font-size: 1.25rem;
+            }
+            
+            .help-card ul li a {
+                font-size: 1rem;
+            }
+            .help-card p {
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .help-container {
+                width: 100%;
+                margin: 0.5rem 0 0 0;
+            }
+             .search-bar input {
+                width: 95%;
+            }
+            .help-card {
+                border-radius: 0;
+                border-bottom: 1px solid #1E1E1E;
+            }
+        }
+
+    </style>
+</head>
+  <body>
+    <header class="main-header">
+      <a href="index.html"><div class="logo">หลอน Story</div></a>
+      <div class="search-bar">
+        <input type="text" placeholder="ค้นหาโพสต์ ผู้ใช้ หรือ แท็ก..." />
+      </div>
+      <div class="user-nav">
+        <a href="noti.html"><i class="fa-solid fa-bell" id="noti"></i></a>
+        <a href="comment.html"><i class="fa-solid fa-comment" id="chat"></i></a>
+        <a href="profile.html"><i class="fa-solid fa-user"></i></a>
+      </div>
+    </header>
+
+    <div class="news-bar">
+      ข่าวสาร / โฆษณา
+    </div>
+
+    <div class="help-container">
+        
+        <main class="main-content">
+            <h1 class="main-title">ศูนย์ช่วยเหลือ</h1>
+            
+            <div class="search-bar-main">
+                <input type="text" placeholder="มีอะไรให้เราช่วย? ค้นหาได้ที่นี่...">
+            </div>
+
+            <section class="help-card">
+                <h2>🚀 เริ่มต้นใช้งาน</h2>
+                <ul>
+                    <li><a href="#">วิธีการสมัครสมาชิก และ ยืนยันตัวตน</a></li>
+                    <li><a href="#">การตั้งค่าโปรไฟล์และรูปประจำตัว</a></li>
+                    <li><a href="#">วิธี "สร้าง" เรื่องเล่าเรื่องแรกของคุณ</a></li>
+                </ul>
+            </section>
+
+            <section class="help-card">
+                <h2>👤 การจัดการบัญชี</h2>
+                <ul>
+                    <li><a href="#">ฉันลืมรหัสผ่าน ต้องทำอย่างไร?</a></li>
+                    <li><a href="#">การเปลี่ยนอีเมล หรือ รหัสผ่าน</a></li>
+                    <li><a href="#">การตั้งค่าการแจ้งเตือน</a></li>
+                    <li><a href="#">วิธีการลบบัญชี</a></li>
+                </ul>
+            </section>
+
+             <section class="help-card">
+                <h2>🔧 การใช้งานและปัญหาทั่วไป</h2>
+                <ul>
+                    <li><a href="#">ฉันจะติดตามนักเขียนคนอื่นได้อย่างไร?</a></li>
+                    <li><a href="#">"ป้ายนาค" คืออะไร?</a></li>
+                    <li><a href="#">รายงานปัญหาการใช้งาน หรือ บั๊ก</a></li>
+                </ul>
+            </section>
+
+        </main>
+
+        <aside class="sidebar">
+            
+            <section class="help-card">
+                <h2>คำถามที่พบบ่อย (FAQ)</h2>
+                <p><strong>ถาม:</strong> "ป้ายนาค" ใช้ทำอะไร?</p>
+                <p><strong>ตอบ:</strong> ป้ายนาคคือไอเท็มสำหรับสนับสนุนนักเขียน...</p>
+                <br>
+                <p><strong>ถาม:</strong> ลงเรื่องผีแล้วผิดกฎไหม?</p>
+                <p><strong>ตอบ:</strong> โปรดอ่านนโยบายชุมชนของเรา...</p>
+            </section>
+
+            <section class="help-card">
+                <h2>ยังหาคำตอบไม่เจอ?</h2>
+                <p>ติดต่อทีมงาน "หลอน Story" ได้โดยตรง</p>
+                <ul>
+                    <li><a href="#">ส่งอีเมลถึงเรา</a></li>
+                    <li><a href="#">Line : @araikordaiOFFICIAL</a></li>
+                </ul>
+            </section>
+
+        </aside>
+
+    </div>
+
+</body>
+</html>

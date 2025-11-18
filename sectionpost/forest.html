@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>หลอนStory</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background-color: #121212;
+        color: #e0e0e0;
+        margin: 0;
+        padding: 20px;
+        transition: padding 0.3s ease;
+      }
+
+      .post-container {
+        max-width: 800px;
+        margin: 20px auto;
+        background-color: #1e1e1e;
+        border-radius: 8px;
+        padding: 24px 32px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        transition: padding 0.3s ease, margin 0.3s ease;
+      }
+
+      .back-link {
+        color: #b0b0b0;
+        text-decoration: none;
+        font-size: 16px;
+        display: inline-block;
+        margin-bottom: 24px;
+      }
+
+      .back-link:hover {
+        color: #ffffff;
+      }
+
+      /* หัวข้อเรื่อง */
+      h1 {
+        color: #ffffff;
+        font-size: 36px;
+        margin-top: 0;
+        margin-bottom: 12px;
+        transition: font-size 0.3s ease;
+      }
+
+      .meta {
+        font-size: 14px;
+        color: #8a8a8a;
+        margin-bottom: 24px;
+      }
+
+      .post-image {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 24px;
+        background-color: #555;
+      }
+
+      .post-body p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #dcdcdc;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid #3a3a3a;
+        margin: 32px 0;
+      }
+
+      h2 {
+        color: #ffffff;
+        font-size: 24px;
+        margin-bottom: 20px;
+        transition: font-size 0.3s ease;
+      }
+
+      .comment {
+        background-color: #2a2a2a;
+        border-radius: 6px;
+        padding: 16px;
+      }
+
+      .comment p {
+        margin: 0;
+        font-size: 15px;
+        color: #c0c0c0;
+        line-height: 1.6;
+      }
+
+      .comment strong {
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      /* --- Responsive Media Query --- */
+      @media (max-width: 600px) {
+        body {
+          padding: 10px;
+        }
+
+        .post-container {
+          margin: 10px auto;
+          padding: 20px;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+
+        h2 {
+          font-size: 20px;
+        }
+
+        .post-body p {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="post-container">
+      <a href="../index.html" class="back-link">&larr; Back</a>
+
+      <article>
+        <h1>เรื่องเล่าลึกลับในค่ำคืนฝนตก</h1>
+        <p class="meta">by user123 • 24 comments</p>
+
+        <img
+          src="../img/house.png"
+          alt="วิวทิวทัศน์ภูเขาและแม่น้ำยามเช้า"
+          class="post-image"
+        />
+
+        <div class="post-body">
+          <p>
+            คืนหนึ่งในหมู่บ้านเล็กๆ ที่เงียบสงัด
+            ฉันได้ยินเสียงฝีเท้าเดินอยู่หน้าบ้าน ทั้งที่ไม่มีใครอยู่เลย...
+            เสียงนั้นค่อยๆ เข้าใกล้หน้าต่าง
+            ก่อนที่ไฟจะกระพริบและเราต่างจะผ่านไปช้าๆ...
+          </p>
+        </div>
+      </article>
+
+      <hr />
+
+      <section class="comments-section">
+        <h2>Comments</h2>
+
+        <div class="comment">
+          <p><strong>reader1:</strong> น่ากลัวมากเลยค่ะตอนบ้านผีสิงบุกแฝก!</p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

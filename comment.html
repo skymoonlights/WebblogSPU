@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direct Message | หลอนStory</title>
+    <link rel="stylesheet" href="style.css">
+        <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #1E1E1E; 
+            color: #E0E0E0;           
+            margin: 0;
+            padding: 0;
+            overflow: hidden; 
+        }
+
+        .header-nav {
+            background-color: #2C2C2C; padding: 1rem 2rem;
+            display: flex; justify-content: space-between;
+            align-items: center; border-bottom: 1px solid #333;
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #FFFFFF; }
+        .search-bar-top input {
+            background-color: #333; border: 1px solid #444; border-radius: 5px;
+            padding: 0.5rem 1rem; color: #FFF; min-width: 300px;
+        }
+        .user-icons { color: #FFF; }
+
+        .sub-nav {
+            background-color: #252525; padding: 0.75rem 0;
+            text-align: center; border-bottom: 1px solid #333;
+        }
+        .sub-nav a {
+            color: #AAAAAA; text-decoration: none; margin: 0 1.5rem;
+            font-weight: bold; padding-bottom: 0.5rem;
+        }
+        .sub-nav a:hover { color: #FFFFFF; }
+
+        .dm-container {
+            width: 80%;
+            max-width: 1400px;
+            margin: 2rem auto;
+            background-color: #2C2C2C; 
+            border-radius: 8px;
+            overflow: hidden; 
+            display: flex;
+            height: 80vh; 
+        }
+
+        .dm-sidebar {
+            flex: 1; 
+            border-right: 1px solid #444;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dm-sidebar-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #444;
+        }
+        .dm-sidebar-header h2 {
+            margin: 0;
+            color: #FFFFFF;
+            font-size: 1.25rem;
+        }
+
+        .convo-list {
+            flex: 1; 
+            overflow-y: auto; 
+        }
+        
+        .convo-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 1px solid #3a3a3a;
+            position: relative;
+        }
+        .convo-item:hover { background-color: #333; }
+        
+        .convo-item.active {
+            background-color: #333333;
+        }
+
+        .convo-item img {
+            width: 45px; height: 45px;
+            border-radius: 50%; background-color: #444;
+        }
+        
+        .convo-info { flex: 1; }
+        .convo-info .user-name {
+            color: #FFFFFF; font-weight: bold;
+            display: block;
+        }
+        .convo-info .last-message {
+            color: #AAAAAA; font-size: 0.9rem;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        
+        .convo-item.unread .last-message {
+            color: #E0E0E0;
+            font-weight: bold;
+        }
+        .convo-item.unread .unread-dot {
+            width: 10px; height: 10px;
+            background-color: #A068D9;
+            border-radius: 50%;
+            position: absolute;
+            right: 1.5rem;
+            top: 50%; transform: translateY(-50%);
+        }
+
+
+        .dm-main {
+            flex: 3; 
+            display: flex;
+            flex-direction: column; 
+        }
+
+        .dm-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #444;
+            background-color: #333; 
+        }
+        .dm-header img {
+            width: 40px; height: 40px;
+            border-radius: 50%; background-color: #555;
+        }
+        .dm-header .user-name {
+            color: #FFFFFF; font-size: 1.1rem; font-weight: bold;
+        }
+        .dm-history {
+            flex: 1; 
+            overflow-y: auto; 
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .msg-bubble {
+            max-width: 70%;
+            padding: 0.75rem 1.25rem;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        .msg-received {
+            background-color: #333333;
+            color: #E0E0E0;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px; 
+        }
+
+        .msg-sent {
+            background-color: #A068D9;
+            color: #FFFFFF;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px; 
+        }
+
+
+        .dm-input {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #444;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .dm-input input[type="text"] {
+            flex: 1; 
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 20px; 
+            padding: 0.75rem 1.25rem;
+            color: #FFF;
+            font-size: 1rem;
+            font-family: 'Sarabun', sans-serif;
+        }
+        .dm-input .btn-send {
+            background-color: #A068D9;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="logo"><a href="index.html"style="color: #cf6679;">หลอน Story</a></div>
+      <div class="search-bar">
+        <input type="text" placeholder="ค้นหาโพสต์ ผู้ใช้ หรือ แท็ก..." />
+      </div>
+      <div class="user-nav">
+        <a href="noti.html"><i class="fa-solid fa-bell" id="noti"></i></a>
+        <a href="comment.html" class="active"><i class="fa-solid fa-comment" id="chat"></i></a>
+        <a href="profile.html"  ><i class="fa-solid fa-user"></i></a>
+      </div>
+    </header>
+    <div class="page-container">
+        
+    <main class="dm-container">
+        
+        <aside class="dm-sidebar">
+            <div class="dm-sidebar-header">
+                <h2>ข้อความทั้งหมด</h2>
+            </div>
+            
+            <div class="convo-list">
+                <div class="convo-item active">
+                    <img src="img/Profile.jpg" alt="Avatar">
+                    <div class="convo-info">
+                        <span class="user-name">PKa kub P</span>
+                        <span class="last-message">โอเคครับ เดี๋ยวผมลองดู...</span>
+                    </div>
+                </div>
+
+                <div class="convo-item unread">
+                    <img src="img/Profile.jpg" alt="Avatar">
+                    <div class="convo-info">
+                        <span class="user-name">แอดมินหลอน</span>
+                        <span class="last-message">เราได้รับรายงานของคุณแล้ว</span>
+                    </div>
+                    <span class="unread-dot"></span>
+                </div>
+                
+                <div class="convo-item">
+                    <img src="img/Profile.jpg" alt="Avatar">
+                    <div class="convo-info">
+                        <span class="user-name">user-1998</span>
+                        <span class="last-message">ขอบคุณครับสำหรับข้อมูล</span>
+                    </div>
+                </div>
+                <div class="convo-item">
+                    <img src="img/Profile.jpg" alt="Avatar">
+                    <div class="convo-info">
+                        <span class="user-name">user-1998</span>
+                        <span class="last-message">ขอบคุณครับสำหรับข้อมูล</span>
+                    </div>
+                </div>
+                <div class="convo-item">
+                    <img src="img/Profile.jpg" alt="Avatar">
+                    <div class="convo-info">
+                        <span class="user-name">user-1998</span>
+                        <span class="last-message">ขอบคุณครับสำหรับข้อมูล</span>
+                    </div>
+                </div>
+                <div class="convo-item">
+                    <img src="img/Profile.jpg" alt="Avatar">
+                    <div class="convo-info">
+                        <span class="user-name">user-1998</span>
+                        <span class="last-message">ขอบคุณครับสำหรับข้อมูล</span>
+                    </div>
+                </div>
+                <div class="convo-item">
+                    <img src="img/Profile.jpg" alt="Avatar">
+                    <div class="convo-info">
+                        <span class="user-name">user-1998</span>
+                        <span class="last-message">ขอบคุณครับสำหรับข้อมูล</span>
+                    </div>
+                </div>
+                <div class="convo-item">
+                    <img src="img/Profile.jpg" alt="Avatar">
+                    <div class="convo-info">
+                        <span class="user-name">user-1998</span>
+                        <span class="last-message">ขอบคุณครับสำหรับข้อมูล</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="dm-main">
+            
+            <header class="dm-header">
+                <img src="img/Profile.jpg" alt="Avatar">
+                <span class="user-name">PKa kub P</span>
+            </header>
+            
+            <div class="dm-history">
+                
+                <div class="msg-bubble msg-received">
+                    สวัสดีครับ P'Jack
+                </div>
+                
+                <div class="msg-bubble msg-received">
+                    เรื่อง "ผีข้างบ้าน" นี่เรื่องจริงปะครับ?
+                </div>
+
+                <div class="msg-bubble msg-sent">
+                    สวัสดีครับคุณ Pka
+                </div>
+
+                <div class="msg-bubble msg-sent">
+                    50/50 ครับผม ฟังเขามาอีกที 🤣
+                </div>
+                
+                <div class="msg-bubble msg-received">
+                    โอเคครับ เดี๋ยวผมลองดู...
+                </div>
+
+            </div>
+            
+            <form classs="dm-input-form" action="#">
+                <div class="dm-input">
+                    <input type="text" placeholder="พิมพ์ข้อความ...">
+                    <button type="submit" class="btn-send">-></button>
+                </div>
+            </form>
+
+        </section>
+
+    </main>
+    <a href="help.html" class="floating-help-btn">
+      <i class="fa-solid fa-headset"></i>
+      <span>Help Center</span>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
